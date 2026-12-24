@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reproducing ALTER | Felix Tang</title>
+<meta name="description" content="A brain graph transformer's reported 6-point accuracy lead did not hold when we reproduced it.">
+<meta property="og:title" content="Reproducing ALTER | Felix Tang">
+<meta property="og:description" content="A brain graph transformer's reported 6-point accuracy lead did not hold when we reproduced it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%23888'/%3E%3C/svg%3E">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><a href="./">Home</a><button class="toggle" type="button" hidden>Dark</button></header>
+<main>
+<h1>Reproducing ALTER</h1>
+<p>April 2026, team of four</p>
+
+<h2>The question</h2>
+<p>ALTER is a transformer that makes predictions from brain scans by treating the brain as a network of connected regions. It reported a 6-point accuracy lead over the next best model. We wanted to know if that would hold up.</p>
+<!-- TO DO: what the model predicts, and a link to the original paper. -->
+
+<h2>What we did</h2>
+<p>We rebuilt the experiment and compared four models on fMRI scans from 1,012 people. Each model ran 10 times, because a single run can look good by luck.</p>
+<!-- TO DO: my part. One or two sentences on what I did myself. -->
+
+<h2>What we found</h2>
+<p>The 6-point lead over the top baseline did not hold in our runs.</p>
+<!-- TO DO: our accuracy numbers for the four models, and why we think the gap closed. -->
+
+<h2>Built with</h2>
+<p>PyTorch, Hydra, Weights &amp; Biases</p>
+<!-- TO DO: links to the report and code, if the team is fine with sharing them. -->
+</main>
+<script src="theme.js"></script>
+</body>
+</html>
