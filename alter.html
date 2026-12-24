@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reproducing ALTER | Felix Tang</title>
-<meta name="description" content="A brain graph transformer's reported 6-point accuracy lead did not hold when we reproduced it.">
+<meta name="description" content="A brain-scan model's reported 6-point accuracy lead disappeared when we re-ran it.">
 <meta property="og:title" content="Reproducing ALTER | Felix Tang">
-<meta property="og:description" content="A brain graph transformer's reported 6-point accuracy lead did not hold when we reproduced it.">
+<meta property="og:description" content="A brain-scan model's reported 6-point accuracy lead disappeared when we re-ran it.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%23888'/%3E%3C/svg%3E">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="stylesheet" href="styles.css">
@@ -15,23 +15,37 @@
 <header><a href="./">Home</a><button class="toggle" type="button" hidden>Dark</button></header>
 <main>
 <h1>Reproducing ALTER</h1>
-<p>April 2026, team of four</p>
+<p>April 2026, team of four, for EECS 553</p>
 
 <h2>The question</h2>
-<p>ALTER is a transformer that makes predictions from brain scans by treating the brain as a network of connected regions. It reported a 6-point accuracy lead over the next best model. We wanted to know if that would hold up.</p>
-<!-- TO DO: what the model predicts, and a link to the original paper. -->
+<p><a href="https://arxiv.org/abs/2501.01100">ALTER</a> is a model that reads brain scans and predicts whether someone has been diagnosed with autism. Its authors say it works because it picks up links between distant parts of the brain, and they reported a 6-point accuracy lead over the next best model. We wanted to know if that would hold up.</p>
 
 <h2>What we did</h2>
-<p>We rebuilt the experiment and compared four models on fMRI scans from 1,012 people. Each model ran 10 times, because a single run can look good by luck.</p>
+<p>We took the authors' code and trained ALTER and three other models on fMRI scans from 1,012 people. Each model ran 10 times, because a single run can look good by luck.</p>
 <!-- TO DO: my part. One or two sentences on what I did myself. -->
 
 <h2>What we found</h2>
-<p>The 6-point lead over the top baseline did not hold in our runs.</p>
-<!-- TO DO: our accuracy numbers for the four models, and why we think the gap closed. -->
+<p>The lead disappeared. ALTER landed a point behind BrainNetTF, a similar model without ALTER's key idea. That gap is smaller than the variation between runs, so we'd call it a tie.</p>
+<figure>
+<table>
+<thead><tr><th>Accuracy</th><th>Paper</th><th>Ours</th></tr></thead>
+<tbody>
+<tr class="strong"><td>ALTER</td><td>77.0%</td><td>69.8 &plusmn; 4.7%</td></tr>
+<tr><td>BrainNetTF</td><td>71.0%</td><td>70.8 &plusmn; 3.0%</td></tr>
+<tr><td>FBNetGen</td><td>68.0%</td><td>67.9 &plusmn; 3.1%</td></tr>
+<tr><td>GraphTrans</td><td>57.8%</td><td>67.9 &plusmn; 4.2%</td></tr>
+</tbody>
+</table>
+<figcaption>Ours is the average of 10 runs, plus or minus one standard deviation.</figcaption>
+</figure>
+<p>We also swapped out the part of ALTER that tells it how brain regions are connected. Two simpler versions, including one with nothing there at all, did better on average.</p>
+
+<h2>Why it might differ</h2>
+<p>This doesn't prove the paper wrong. The authors didn't release their processed scans, so we used the closest public version, and small differences there can change results. We emailed them to ask and hadn't heard back when we submitted.</p>
 
 <h2>Built with</h2>
 <p>PyTorch, Hydra, Weights &amp; Biases</p>
-<!-- TO DO: links to the report and code, if the team is fine with sharing them. -->
+<div class="links"><a href="https://github.com/fmrifrey/ALTER">Code</a></div>
 </main>
 <script src="theme.js"></script>
 </body>

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learning to drive by imitation | Felix Tang</title>
-<meta name="description" content="Synthetic recovery examples raised a driving model's recovery rate by 11.75 points.">
+<meta name="description" content="Practicing recovery from mistakes more than doubled how often a driving model got back on track.">
 <meta property="og:title" content="Learning to drive by imitation | Felix Tang">
-<meta property="og:description" content="Synthetic recovery examples raised a driving model's recovery rate by 11.75 points.">
+<meta property="og:description" content="Practicing recovery from mistakes more than doubled how often a driving model got back on track.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%23888'/%3E%3C/svg%3E">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="stylesheet" href="styles.css">
@@ -18,30 +18,34 @@
 <p>December 2026, team of four, for ROB 535</p>
 
 <h2>The problem</h2>
-<p>You can teach a model to drive by having it copy recorded human driving. The catch is that people rarely drive badly, so the model never sees how to get back on track once it drifts.</p>
+<p>You can teach a model to drive by having it copy recorded human driving. But people rarely drive badly, so the model never sees how to get back on track. One small mistake leads to a bigger one.</p>
+<p>A known fix is to add practice mistakes: nudge the car off its path and show it how to return. Those nudges are usually random. We asked whether choosing them carefully works better.</p>
 
 <h2>What we did</h2>
-<p>We trained ResNet-18 driving policies on the Waymo Open Motion Dataset, with and without synthetic examples of recovering from a mistake. Then we let each one drive in Waymax, a simulator where every decision affects what happens next, and repeated it across several random seeds.</p>
+<p>We trained the same model four ways: with no practice mistakes, with random ones, with the most dangerous ones, and with the ones the model tends to make itself. The last was our idea. Each version that got practice had the same number of examples, spread over the same range of sizes.</p>
+<p>Then each one drove in Waymax, a simulator built on real Waymo scenes, where the traffic reacts. We started the car slightly off course and counted how often it got back safely.</p>
 <!-- TO DO: my part. One or two sentences on what I did myself. -->
 
 <h2>What we found</h2>
-<p>The recovery examples worked. They raised the recovery rate by 11.75 percentage points.</p>
+<p>Practice more than doubled recovery. It mattered far more than which mistakes we picked.</p>
 <figure>
-<svg viewBox="0 0 460 84" role="img" aria-label="Recovery rate rose 11.75 points, with a 95% confidence interval from 7.8 to 15.9 points.">
-<line x1="10" y1="56" x2="450" y2="56"/>
-<line x1="10" y1="50" x2="10" y2="62"/><line x1="450" y1="50" x2="450" y2="62"/>
-<line class="ci" x1="181.6" y1="56" x2="359.8" y2="56"/><circle cx="268.5" cy="56" r="6"/>
-<text class="strong" x="268.5" y="36" text-anchor="middle">+11.75</text>
-<text x="181.6" y="80" text-anchor="middle">7.8</text><text x="359.8" y="80" text-anchor="middle">15.9</text>
-<text x="10" y="80" text-anchor="middle">0</text><text x="450" y="80" text-anchor="middle">20</text>
-</svg>
-<figcaption>Change in recovery rate, in percentage points. The bar is the 95% confidence interval.</figcaption>
+<ul class="bars">
+<li><span>No practice</span><i style="--v:10.7"></i><b>10.7%</b></li>
+<li><span>Most dangerous</span><i style="--v:20.4"></i><b>20.4%</b></li>
+<li><span>Random</span><i style="--v:23.7"></i><b>23.7%</b></li>
+<li><span>Its own mistakes</span><i style="--v:25.6"></i><b>25.6%</b></li>
+</ul>
+<figcaption>How often the car recovered from a bad start, on 200 scenes. Averaged over 3 to 5 training runs each.</figcaption>
 </figure>
-<!-- TO DO: what didn't work, or what I'd try next. -->
+<p>Practice also means more training steps, so we gave a no-practice version extra training to make it fair. Practice was still worth 11.75 points (95% confidence interval: 7.8 to 15.9).</p>
+<p>Our idea came out on top in the chart, so we tested it against random on 395 scenes we had set aside. It won by only 1.45 points (95% confidence interval: 0.94 behind to 3.84 ahead), which is too close to call.</p>
+
+<h2>What didn't work</h2>
+<p>Even the best version failed about three times out of four. Collisions barely improved in reactive traffic, and three times more data changed almost nothing. Being pointed the wrong way was much harder to fix than being off to the side.</p>
 
 <h2>Built with</h2>
-<p>PyTorch, Waymax, Waymo Open Motion Dataset, Slurm</p>
-<!-- TO DO: links to the report and code, if the team is fine with sharing them. -->
+<p>PyTorch, ResNet-18, Waymax, Waymo Open Motion Dataset, Slurm</p>
+<div class="links"><a href="https://github.com/APrasad789/ROB-535-Final-Project">Code</a></div>
 </main>
 <script src="theme.js"></script>
 </body>
