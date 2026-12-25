@@ -39,6 +39,9 @@ export const BEEN = [
   ["Shanghai", "China", 31.2, 121.45],
   ["Nanjing", "China", 32.06, 118.79],
   ["Xi'an", "China", 34.341, 108.94],
+  ["Beijing", "China", 39.904, 116.407],
+  ["Tianjin", "China", 39.125, 117.19],
+  ["Hangzhou", "China", 30.274, 120.155],
 
   ["Frankfurt", "Germany", 50.11, 8.682],
   ["Munich", "Germany", 48.137, 11.575],
@@ -48,6 +51,17 @@ export const BEEN = [
   ["Budapest", "Hungary", 47.498, 19.05],
   ["Brussels", "Belgium", 50.847, 4.357],
 
+  ["Barcelona", "Spain", 41.39, 2.165],
+  ["Valencia", "Spain", 39.47, -0.377],
+  ["Rome", "Italy", 41.893, 12.496],
+  ["Florence", "Italy", 43.77, 11.255],
+  ["Naples", "Italy", 40.852, 14.268],
+  ["Vatican City", "Vatican City", 41.9035, 12.4525],
+  ["Malta", "Malta", 35.88, 14.44],
+
+  ["Windhoek", "Namibia", -22.56, 17.083],
+  ["Harnas", "Namibia", -21.787, 19.372],
+
   ["Cusco", "Peru", -13.53, -71.967],
   ["Puerto Maldonado", "Peru", -12.594, -69.189],
 
@@ -56,25 +70,44 @@ export const BEEN = [
 
 // Places to go: [name, latitude, longitude]
 export const NEXT = [
-  ["Cape Town", -33.92, 18.42],
-  ["Johannesburg", -26.2, 28.05],
-  ["Victoria Falls", -17.93, 25.83],
+  ["Rio de Janeiro", -22.91, -43.2],
+  ["Buenos Aires", -34.6, -58.38],
+  ["Patagonia", -49.6, -72.3],
+  ["Greenland", 64.18, -51.7],
+
+  ["Iceland", 64.6, -19],
+  ["London", 51.507, -0.128],
+  ["Belfast", 54.597, -5.93],
+  ["Athens", 37.98, 23.73],
+
+  ["Cairo", 30.04, 31.24],
+  ["Alexandria", 31.2, 29.92],
   ["Morocco", 31.8, -7.1],
+  ["Victoria Falls", -17.93, 25.83],
+  ["Johannesburg", -26.2, 28.05],
+  ["Cape Town", -33.92, 18.42],
   ["Madagascar", -18.8, 46.9],
-  ["Melbourne", -37.81, 144.96],
-  ["Sydney", -33.87, 151.2],
-  ["Tokyo", 35.68, 139.69],
-  ["Seoul", 37.56, 126.98],
+
+  ["Istanbul", 41.01, 28.98],
+  ["Cappadocia", 38.64, 34.83],
+  ["Petra", 30.33, 35.44],
+  ["Ha Giang Loop", 22.82, 104.98],
   ["Chengdu", 30.66, 104.07],
   ["Chongqing", 29.56, 106.55],
   ["Shenzhen", 22.54, 114.06],
   ["Hong Kong", 22.32, 114.17],
   ["Taipei", 25.04, 121.56],
-  ["Buenos Aires", -34.6, -58.38],
+  ["Seoul", 37.56, 126.98],
+  ["Tokyo", 35.68, 139.69],
   ["Singapore", 1.35, 103.82],
+
+  ["Melbourne", -37.81, 144.96],
+  ["Sydney", -33.87, 151.2],
+  ["Antarctica", -64.9, -62.9],
 ];
 
 // country: [file in maps/, name used in the world map]
+// A country whose only place is itself, like Malta, has no page of its own.
 export const MAPS = {
   "Canada": ["canada", "Canada"],
   "United States": ["usa", "United States of America"],
@@ -87,4 +120,23 @@ export const MAPS = {
   "Belgium": ["belgium", "Belgium"],
   "Peru": ["peru", "Peru"],
   "Mexico": ["mexico", "Mexico"],
+  "Spain": ["spain", "Spain"],
+  "Italy": ["italy", "Italy"],
+  "Vatican City": [null, "Vatican"],
+  "Malta": ["malta", "Malta"],
+  "Namibia": ["namibia", "Namibia"],
 };
+
+// How much of the map each continent shows: [west, south, east, north]
+export const FRAMES = {
+  "North America": [-128, 12, -50, 66],
+  "South America": [-82, -55, -34, 12],
+  "Europe": [-20, 34, 32, 66],
+  "Africa": [-18, -35, 51, 37],
+  "Asia": [28, -9, 146, 52],
+  "Oceania": [113, -46, 179, -4],
+  "Antarctica": [-180, -90, 180, -62],
+};
+
+// Regions too far away to frame the country around. They're still drawn.
+export const FAR = ["Canary Islands"];

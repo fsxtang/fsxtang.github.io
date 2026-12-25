@@ -65,9 +65,12 @@ li.lit{color:var(--ink)}
 .crumb{display:flex;gap:16px;margin-bottom:20px}
 #map svg{display:block;width:100%;height:100%}
 #map path{fill:var(--land);stroke:var(--bg);stroke-width:.7;transition:fill .15s}
+#map [data-shape=Antarctica]{stroke:none}
 #map .been{fill:var(--been)}
 #map .off{fill:var(--land)}
 #map a:hover .been,#map .been.lit{fill:var(--lit)}
+#map .lit path{fill:var(--been)}
+#map .lit .been{fill:var(--lit)}
 #map circle{fill:var(--ink);stroke:var(--bg);stroke-width:1}
 #map .wish circle{fill:var(--bg);stroke:var(--soft);stroke-width:1.2}
 #map .hit,#map .wish .hit{fill:transparent;stroke:none}
