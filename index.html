@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Felix Tang</title>
-<meta name="description" content="Engineer, finishing up at the University of Michigan.">
+<meta name="description" content="Michigan engineer, joining onsemi as a data scientist.">
 <meta property="og:title" content="Felix Tang">
-<meta property="og:description" content="Engineer, finishing up at the University of Michigan.">
+<meta property="og:description" content="Michigan engineer, joining onsemi as a data scientist.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%23888'/%3E%3C/svg%3E">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header><button class="toggle" type="button" hidden>Dark</button></header>
+<a id="sky" href="galaxy.html" aria-label="Open the galaxy" hidden><canvas></canvas></a>
 <main>
 <h1>Felix Tang</h1>
-<p>Engineer, finishing up at Michigan. I like making things my friends can play with.</p>
+<p>Michigan engineer, joining onsemi as a data scientist to work out how many chips to plan for. Outside of that, I like making things my friends can play with.</p>
 
 <h2>Projects</h2>
 <ul>
@@ -25,7 +26,14 @@
 
 <h2>Building</h2>
 <ul>
+<li><a href="https://poker.fsxtang.workers.dev">Poker</a><small>Hold'em, Omaha, and pineapple for play money. Still testing.</small></li>
 <li>League score<small>Rates how well my friends play their role.</small></li>
+</ul>
+
+<h2>Explore</h2>
+<ul>
+<li><a href="galaxy.html">Galaxy</a><small>Leave a star.<span id="count"></span></small></li>
+<li><a href="travel.html">Travel</a><small>Where I've been, and where I'm going next.</small></li>
 </ul>
 
 <h2>Contact</h2>
@@ -36,5 +44,6 @@
 </div>
 </main>
 <script src="theme.js"></script>
+<script type="module" src="home.js"></script>
 </body>
 </html>
